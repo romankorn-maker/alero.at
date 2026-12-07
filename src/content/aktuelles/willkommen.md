@@ -3,7 +3,7 @@ title: "Erweitertes Tiefkühlsortiment ab Juni"
 description: "Alero baut das Tiefkühlsortiment weiter aus: Ab Juni erwarten Sie neue Artikel aus den Bereichen Fisch, Geflügel und Beilage — alles in Gastrogebinden, ab Lager Wien verfügbar."
 pubDate: 2026-05-15
 category: sortiment
-archived: false
+archived: true
 draft: false
 ---
 

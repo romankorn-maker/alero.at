@@ -1,20 +1,18 @@
 ---
+import { t, type Lang } from '../i18n/translations';
+interface Props { lang?: Lang; }
+const { lang = 'de' } = Astro.props;
 ---
 
-<section class="hero-bg grain relative overflow-hidden">
-  <img id="hero-banner-image" class="hero-banner-image absolute inset-0 w-full h-full object-cover pointer-events-none" src="/assets/tiefkuehl-produkte.webp" alt="">
-  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14,9,5,0.58) 0%, rgba(14,9,5,0.42) 34%, rgba(14,9,5,0.08) 72%, rgba(14,9,5,0.22) 100%);"></div>
+<section class="hero-bg grain relative overflow-hidden hero-section">
+  <img id="hero-banner-image" class="hero-banner-image absolute inset-0 w-full h-full object-cover pointer-events-none" src="/assets/tiefkuehl-produkte.webp" data-desktop="/assets/tiefkuehl-produkte.webp" data-mobile="/assets/tiefkuehl-produkte-mobile.webp" alt="">
+  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.65) 35%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0.08) 100%);"></div>
   <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(14,9,5,0.12) 0%, rgba(14,9,5,0.01) 46%, rgba(14,9,5,0.34) 100%);"></div>
-  <!-- giant ghost icon -->
   <div class="absolute right-[-2vw] top-[-4vh] hero-ghost-num select-none">01</div>
-
-  <!-- tick marks accent -->
   <div class="absolute top-8 left-8 w-32 ticks opacity-60"></div>
 
-  <div class="max-w-[1280px] mx-auto px-6 md:px-8 pt-32 md:pt-36 pb-12 relative z-10">
-
-    <!-- slide indicators + counter -->
-    <div class="flex items-center gap-4 mb-10">
+  <div class="w-full pb-8 md:pb-10 relative z-10 flex flex-col justify-between gap-6" style="min-height:inherit; padding-left:max(24px, calc((100vw - 1400px) / 2 + 24px)); padding-right:24px; max-width:calc(min(1400px, 100vw) / 2 + 430px); padding-top: 12svh;">
+    <div class="flex items-center gap-4 mb-4">
       <div class="flex gap-1.5">
         <span class="slide-ind h-[3px] w-16 bg-olive rounded-full" data-ind="0"></span>
         <span class="slide-ind h-[3px] w-10 bg-white/15 rounded-full" data-ind="1"></span>
@@ -24,76 +22,50 @@
       <span class="text-[11px] uppercase tracking-[0.2em] text-white/40 tabular"><span id="slide-current">01</span> / 04</span>
     </div>
 
-    <!-- slides container -->
     <div id="slides" class="hero-copy-panel relative z-10">
-      <!-- Slide 1 -->
       <article class="slide" data-slide="0">
-        <div class="inline-flex items-center gap-2.5 bg-olive/15 border border-olive/30 text-olive text-[11px] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-sm mb-6">
+        <div class="inline-flex items-center gap-2.5 bg-olive/15 border border-olive/30 text-olive text-[11px] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-sm mb-4">
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-olive animate-pulse"></span>
-          Frühlingsangebot · gültig bis 30. April
+          {t(lang, 'hero.banner.tag')}
         </div>
-        <h1 class="font-display font-bold text-white text-[56px] md:text-[88px] leading-[0.92] tracking-[-0.01em] max-w-[14ch] mb-7">
-          Tiefkühlprodukte<br>
-          <span class="text-olive">bis −20%</span> günstiger
+        <h1 class="hero-h1 font-display font-bold text-white leading-[0.92] tracking-[-0.01em] mb-4">
+          {t(lang, 'hero.banner.titleA')}<br><span class="text-olive">{t(lang, 'hero.banner.titleB')}</span>
         </h1>
-        <p class="font-serif italic text-white text-[17px] md:text-[19px] leading-relaxed max-w-[44ch] mb-10" style="text-shadow:0 3px 18px rgba(0,0,0,0.55);">
-          Frühlingspreise auf beliebte Positionen aus dem Tiefkühlsortiment. Direkt im Lager Dassanowskyweg — Lieferung innerhalb von 24 Stunden.
+        <p class="hero-desc font-serif italic text-white leading-relaxed max-w-[44ch] mb-4" style="text-shadow:0 3px 18px rgba(0,0,0,0.55);">
+          {t(lang, 'hero.banner.desc')}
         </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#app" class="group bg-olive hover:bg-leaf transition text-white font-semibold px-7 py-4 rounded-sm flex items-center gap-3 text-[14px]">
-            Jetzt in der App ansehen
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#app" class="group bg-olive hover:bg-leaf transition text-white font-semibold px-5 py-3 rounded-sm flex items-center gap-3 text-[15px]">
+            {t(lang, 'hero.banner.cta')}
             <svg class="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
-          <a href="#produkte" class="text-white/70 hover:text-white text-[13px] font-medium tracking-wide flex items-center gap-2 border-b border-white/20 hover:border-white/60 pb-1 transition">
-            Sortiment ansehen
+          <a href="#produkte" class="text-white/70 hover:text-white text-[15px] font-medium tracking-wide flex items-center gap-2 border-b border-white/20 hover:border-white/60 pb-1 transition">
+            {t(lang, 'hero.viewProducts')}
           </a>
         </div>
       </article>
     </div>
 
-    <!-- Slides preview row -->
-    <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <button class="slide-btn group text-left p-4 rounded-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-olive/40 transition" data-go="0">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold tabular">01 · Aktion</span>
-          <span class="text-white/30 group-hover:text-olive transition text-xs">→</span>
-        </div>
-        <div class="font-display font-semibold text-white text-[15px]">Tiefkühl bis −20%</div>
-      </button>
-      <button class="slide-btn group text-left p-4 rounded-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-olive/40 transition" data-go="1">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold tabular">02 · Eigene Marke</span>
-          <span class="text-white/30 group-hover:text-olive transition text-xs">→</span>
-        </div>
-        <div class="font-display font-semibold text-white text-[15px]">Alero Öl</div>
-      </button>
-      <button class="slide-btn group text-left p-4 rounded-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-olive/40 transition" data-go="2">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold tabular">03 · Saison</span>
-          <span class="text-white/30 group-hover:text-olive transition text-xs">→</span>
-        </div>
-        <div class="font-display font-semibold text-white text-[15px]">Grillen &amp; Holzkohle</div>
-      </button>
-      <button class="slide-btn group text-left p-4 rounded-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-olive/40 transition" data-go="3">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold tabular">04 · Klassiker</span>
-          <span class="text-white/30 group-hover:text-olive transition text-xs">→</span>
-        </div>
-        <div class="font-display font-semibold text-white text-[15px]">Nuggets, Wedges &amp; Co.</div>
-      </button>
+    <div class="mt-auto pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative z-10">
+      {[1,2,3,4].map((n) => (
+        <button class="slide-btn group text-left p-4 rounded-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-olive/40 transition" data-go={String(n-1)}>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold tabular">{t(lang, `hero.slide${n}.tabLabel` as any)}</span>
+            <span class="text-white/30 group-hover:text-olive transition text-xs">→</span>
+          </div>
+          <div class="font-display font-semibold text-white text-[16px]">{t(lang, `hero.slide${n}.tab` as any)}</div>
+        </button>
+      ))}
     </div>
   </div>
 </section>
 
-<script is:inline>
-  // Hero slider data
-  // Slide 0 — Aktion (variable, monthly): change copy & ghost as needed
-  // Slides 1-3 — permanent: Öl (branded), Grillen (seasonal), Tiefkühl-Klassiker
+<script define:vars={{ lang }}>
   const slidesData = [
-    { tag: 'Aktion · Tiefkühl · sofort lieferbar', titleA: 'Tiefkühlprodukte', titleB: 'für Gastro & Handel', desc: 'Pommes, Wedges und weitere Tiefkühl-Klassiker für die professionelle Küche. Bestellen Sie schnell und planbar in der Alero App.', cta: 'Tiefkühl in der App ansehen', ghost: '01', bannerImage: '/assets/tiefkuehl-produkte.webp' },
-    { tag: 'Eigenmarke · Sonnenblumenöl', titleA: 'Alero Sonnenblumenöl', titleB: 'für die Profiküche', desc: 'Sonnenblumenöl unter eigener Marke in praktischen Gebindegrößen. Verlässlich verfügbar für Gastronomie, Catering und Handel.', cta: 'Zum Öl-Sortiment', ghost: '02', bannerImage: '/assets/sonnenblumenoel.webp' },
-    { tag: 'Saison · Grillen & Holzkohle', titleA: 'Grillen, Holzkohle', titleB: 'und Brennholz', desc: 'Holzkohle, Grillzubehör und Brennholz für Gastronomie und Sommergeschäft. Direkt aus dem Lager in Wien verfügbar.', cta: 'Grillsortiment ansehen', ghost: '03', bannerImage: '/assets/grillen-holzkohle.webp' },
-    { tag: 'Klassiker · Snacks & Beilagen', titleA: 'Nuggets, Wedges', titleB: 'Onion Rings & Co.', desc: 'Friteusenfertige Klassiker für schnelle Abläufe: Snacks, Beilagen und Fingerfood in großen Gebinden für Profiküchen.', cta: 'Snacks in der App ansehen', ghost: '04', bannerImage: '/assets/nuggets-wedges-onion-rings.webp' },
+    { tag: lang === 'en' ? 'Promotion · Frozen · Ready to ship' : 'Aktion · Tiefkühl · sofort lieferbar', titleA: lang === 'en' ? 'Frozen Food' : 'Tiefkühlprodukte', titleB: lang === 'en' ? 'for Gastro & Trade' : 'für Gastro & Handel', desc: lang === 'en' ? 'Fries, wedges and other frozen classics for the professional kitchen. Order quickly and reliably via the Alero App.' : 'Pommes, Wedges und weitere Tiefkühl-Klassiker für die professionelle Küche. Bestellen Sie schnell und planbar in der Alero App.', cta: lang === 'en' ? 'View frozen range in app' : 'Tiefkühl in der App ansehen', viewAll: lang === 'en' ? 'View range' : 'Sortiment ansehen', ghost: '01', bannerImage: '/assets/tiefkuehl-produkte.webp', bannerImageMobile: '/assets/tiefkuehl-produkte-mobile.webp' },
+    { tag: lang === 'en' ? 'Own Brand · Sunflower Oil' : 'Eigenmarke · Sonnenblumenöl', titleA: lang === 'en' ? 'Alero Sunflower Oil' : 'Alero Sonnenblumenöl', titleB: lang === 'en' ? 'for the Pro Kitchen' : 'für die Profiküche', desc: lang === 'en' ? 'Sunflower oil under our own brand in convenient pack sizes. Reliably available for hospitality, catering and trade.' : 'Sonnenblumenöl unter eigener Marke in praktischen Gebindegrößen. Verlässlich verfügbar für Gastronomie, Catering und Handel.', cta: lang === 'en' ? 'View oil range' : 'Zum Öl-Sortiment', viewAll: lang === 'en' ? 'View range' : 'Sortiment ansehen', ghost: '02', bannerImage: '/assets/sonnenblumenoel.webp', bannerImageMobile: '/assets/sonnenblumenoel-mobile.webp' },
+    { tag: lang === 'en' ? 'Season · Grilling & Charcoal' : 'Saison · Grillen & Holzkohle', titleA: 'Grillen & Holzkohle', titleB: lang === 'en' ? 'und Brennholz' : 'und Brennholz', desc: lang === 'en' ? 'Charcoal, grilling accessories and firewood for hospitality and summer business. Direct from our Vienna warehouse — fast and reliable for your operation.' : 'Holzkohle, Grillzubehör und Brennholz für Gastronomie und Sommergeschäft. Direkt aus dem Lager in Wien — schnell und planbar verfügbar für Ihren Betrieb.', cta: lang === 'en' ? 'View grilling range' : 'Grillsortiment ansehen', viewAll: lang === 'en' ? 'View range' : 'Sortiment ansehen', ghost: '03', bannerImage: '/assets/grillen-holzkohle.webp', bannerImageMobile: '/assets/grillen-holzkohle-mobile.webp' },
+    { tag: lang === 'en' ? 'Classics · Snacks & Sides' : 'Klassiker · Snacks & Beilagen', titleA: 'Nuggets, Wedges, Onion Rings', titleB: lang === 'en' ? 'and more' : 'und mehr', desc: lang === 'en' ? 'Deep-fry-ready classics for fast service: snacks, sides and finger food in bulk packs — ideal for professional kitchens, catering and takeaways.' : 'Friteusenfertige Klassiker für schnelle Abläufe: Snacks, Beilagen und Fingerfood in großen Gebinden — ideal für Profiküchen, Catering und Imbiss.', cta: lang === 'en' ? 'View snacks in app' : 'Snacks in der App ansehen', viewAll: lang === 'en' ? 'View range' : 'Sortiment ansehen', ghost: '04', bannerImage: '/assets/nuggets-wedges-onion-rings.webp', bannerImageMobile: '/assets/nuggets-wedges-onion-rings-mobile.webp' },
   ];
 
   let current = 0;
@@ -103,7 +75,9 @@
   const inds = document.querySelectorAll('.slide-ind');
   const ghostEl = document.querySelector('.hero-ghost-num');
   const heroBannerImage = document.getElementById('hero-banner-image');
+  const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
 
+  function pickSrc(s) { return isMobile() && s.bannerImageMobile ? s.bannerImageMobile : s.bannerImage; }
   function setHeroImage(src) {
     if (!heroBannerImage || heroBannerImage.getAttribute('src') === src) return;
     heroBannerImage.classList.add('is-changing');
@@ -112,17 +86,17 @@
 
   function renderSlide(i) {
     const s = slidesData[i];
-    setHeroImage(s.bannerImage);
+    setHeroImage(pickSrc(s));
     slidesContainer.innerHTML = `
       <article class="slide relative max-w-[760px]" data-slide="${i}" style="opacity:0; transform:translateY(12px); transition:opacity .6s, transform .6s;">
         <div class="inline-flex items-center gap-2.5 bg-olive/20 border border-olive/40 text-olive text-[11px] font-semibold uppercase tracking-[0.15em] px-3 py-1.5 rounded-sm mb-6 backdrop-blur-sm">
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-olive animate-pulse"></span>${s.tag}
         </div>
-        <h1 class="font-display font-bold text-white text-[54px] md:text-[82px] leading-[0.92] tracking-[-0.01em] max-w-[15ch] mb-7 relative z-10">${s.titleA}<br><span class="text-olive">${s.titleB}</span></h1>
-        <p class="font-serif italic text-white text-[17px] md:text-[20px] leading-relaxed max-w-[44ch] mb-10 relative z-10" style="text-shadow:0 3px 18px rgba(0,0,0,0.55);">${s.desc}</p>
-        <div class="flex flex-wrap items-center gap-4 relative z-10">
-          <a href="#app" class="group bg-olive hover:bg-leaf transition text-white font-semibold px-7 py-4 rounded-sm flex items-center gap-3 text-[14px]">${s.cta}<svg class="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-          <a href="#produkte" class="text-white/80 hover:text-white text-[13px] font-medium tracking-wide flex items-center gap-2 border-b border-white/25 hover:border-white/70 pb-1 transition">Sortiment ansehen</a>
+        <h1 class="hero-h1 font-display font-bold text-white leading-[0.92] tracking-[-0.01em] mb-4 relative z-10">${s.titleA}<br><span class="text-olive">${s.titleB}</span></h1>
+        <p class="hero-desc font-serif italic text-white leading-relaxed max-w-[44ch] mb-5 relative z-10" style="text-shadow:0 3px 18px rgba(0,0,0,0.55);">${s.desc}</p>
+        <div class="flex flex-wrap items-center gap-3 relative z-10">
+          <a href="#app" class="group bg-olive hover:bg-leaf transition text-white font-semibold px-5 py-3 rounded-sm flex items-center gap-3 text-[15px]">${s.cta}<svg class="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="#produkte" class="text-white/80 hover:text-white text-[15px] font-medium tracking-wide flex items-center gap-2 border-b border-white/25 hover:border-white/70 pb-1 transition">${s.viewAll}</a>
         </div>
       </article>`;
     requestAnimationFrame(() => { const a = slidesContainer.querySelector('.slide'); a.style.opacity = '1'; a.style.transform = 'translateY(0)'; });
@@ -134,6 +108,18 @@
   function go(i) { current = ((i % slidesData.length) + slidesData.length) % slidesData.length; renderSlide(current); resetTimer(); }
   function resetTimer() { if (timer) clearInterval(timer); timer = setInterval(() => go(current + 1), 6500); }
   document.querySelectorAll('.slide-btn').forEach(btn => btn.addEventListener('click', () => go(parseInt(btn.dataset.go, 10))));
+
+  let lastIsMobile = isMobile();
+  let resizeTO = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTO);
+    resizeTO = setTimeout(() => {
+      const nowMobile = isMobile();
+      if (nowMobile !== lastIsMobile) { lastIsMobile = nowMobile; heroBannerImage.src = pickSrc(slidesData[current]); }
+    }, 200);
+  });
+
   renderSlide(0);
-  resetTimer();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) resetTimer();
 </script>

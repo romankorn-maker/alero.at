@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import CategoryIcon from '../components/CategoryIcon.astro';
 import { categories } from '../data/categories';
 ---
 
@@ -19,7 +18,7 @@ import { categories } from '../data/categories';
   />
 
   <section class="bg-paper">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-8 py-20 md:py-28">
+    <div class="max-w-[1400px] mx-auto px-6 py-10 md:py-14">
 
       <header class="reveal max-w-2xl mb-14">
         <div class="inline-flex items-center gap-2.5 mb-5">
@@ -29,7 +28,7 @@ import { categories } from '../data/categories';
         <h2 class="font-display font-bold text-4xl md:text-5xl text-ink leading-[1.05] mb-4">
           Acht Bereiche. Ein Lieferant.
         </h2>
-        <p class="text-ink/60 text-[15px] leading-relaxed">
+        <p class="text-ink/72 text-[16px] leading-relaxed">
           Wählen Sie einen Bereich für Details. Der vollständige Katalog mit aktuellen Preisen und Verfügbarkeiten steht in der Alero App bereit.
         </p>
       </header>
@@ -39,41 +38,57 @@ import { categories } from '../data/categories';
           categories.map((c, i) => (
             <a
               href={`/produkte/${c.slug}`}
-              class={`prod-card group reveal bg-white rounded-sm p-7 flex flex-col relative overflow-hidden ${c.highlight ? 'border-2 border-olive/30' : 'border border-line'}`}
+              class={`prod-card group reveal bg-white rounded-sm flex flex-col relative overflow-hidden min-h-[300px] ${c.highlight ? 'border-2 border-olive/30' : 'border border-line'}`}
               style={`transition-delay:${(i % 4) * 60}ms`}
             >
+              <img
+                src={`/assets/categories/${c.slug}.webp`}
+                alt=""
+                loading="lazy"
+                class="prod-card-bg absolute inset-0 w-full h-full object-cover opacity-[0.15] pointer-events-none transition duration-500"
+              />
               {c.badge && (
-                <div class="absolute top-3 right-3 bg-olive text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">{c.badge}</div>
+                <div class="absolute top-3 left-3 z-10 bg-olive text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">{c.badge}</div>
               )}
-              <div class="flex items-start justify-between mb-7">
-                <div class={`w-16 h-16 rounded-sm bg-gradient-to-br ${c.iconBg} flex items-center justify-center text-ink/75`}>
-                  <CategoryIcon name={c.icon} class="w-9 h-9" />
+              <span class="absolute top-5 right-5 z-10 font-display text-olive/50 text-sm tabular font-semibold">{c.number}</span>
+              <div class="relative z-10 px-7 pt-[28%] pb-7">
+                <h3 class="font-display font-bold text-[26px] text-ink mb-2 leading-tight min-h-[58px]">{c.name}</h3>
+                <p class="text-[17px] text-ink/72 leading-relaxed mb-5">{c.short}</p>
+                <div class="flex items-center gap-2 text-[16px] font-semibold text-olive uppercase tracking-wider">
+                  Mehr erfahren <span class="prod-arrow inline-block">→</span>
                 </div>
-                <span class="font-display text-olive/40 text-sm tabular font-semibold">{c.number}</span>
-              </div>
-              <h3 class="font-display font-bold text-[20px] text-ink mb-2 leading-tight">{c.name}</h3>
-              <p class="text-[13px] text-ink/55 leading-relaxed mb-5 flex-1">{c.short}</p>
-              <div class="flex items-center gap-2 text-[12px] font-semibold text-olive uppercase tracking-wider">
-                Mehr erfahren <span class="prod-arrow inline-block">→</span>
               </div>
             </a>
           ))
         }
       </div>
 
-      <!-- App callout under grid -->
-      <div id="app-callout" class="reveal mt-12 flex flex-wrap items-center justify-between gap-6 bg-ink rounded-sm p-6 md:p-8 relative overflow-hidden">
-        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-[0.04] pointer-events-none" style="background: radial-gradient(circle at center, #3DA84F 0%, transparent 60%);"></div>
-        <div class="relative z-10">
-          <div class="text-[11px] uppercase tracking-[0.25em] text-olive font-semibold mb-2">Vollständiger Katalog</div>
-          <div class="font-display font-bold text-white text-2xl md:text-[28px] leading-tight">Alle Produkte, Preise und Verfügbarkeiten in der App</div>
+    </div>
+  </section>
+
+  <section class="bg-[#efeae0]">
+    <div class="max-w-[1400px] mx-auto px-6 pb-20 md:pb-28">
+      <div class="reveal border-t border-ink/10 pt-14 md:pt-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+        <div class="max-w-[52ch]">
+          <div class="inline-flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-px bg-olive"></span>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-olive font-semibold">Vollständiger Katalog</span>
+          </div>
+          <h2 class="font-display font-bold text-ink text-3xl md:text-[40px] leading-[1.05] mb-4">
+            Alle Produkte und Preise <span class="font-serif italic font-normal text-olive">in der App</span>
+          </h2>
+          <p class="text-ink/76 text-[16px] leading-[1.7]">
+            Das komplette Sortiment mit aktuellen Preisen und Verfügbarkeiten — jederzeit abrufbar und direkt bestellbar in der Alero App.
+          </p>
         </div>
-        <a href="#app-download" class="relative z-10 bg-white text-ink hover:bg-olive hover:text-white transition font-semibold px-6 py-3.5 rounded-sm text-[13px] flex items-center gap-2 whitespace-nowrap">
-          App öffnen
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        <a href="#app-download" class="group flex-shrink-0 inline-flex items-center gap-3.5 bg-olive hover:bg-leaf transition text-white font-semibold px-8 py-5 rounded-sm shadow-card-hover">
+          <span class="flex flex-col leading-tight">
+            <span class="text-[11px] uppercase tracking-[0.16em] text-white/70 font-medium">Jetzt entdecken</span>
+            <span class="text-[19px]">App öffnen</span>
+          </span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
       </div>
-
     </div>
   </section>
 </Layout>

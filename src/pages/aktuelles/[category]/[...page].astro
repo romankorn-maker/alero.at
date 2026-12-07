@@ -1,0 +1,228 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  const allPosts = await getCollection('aktuelles', ({ data }: any) =>
+    !data.archived && !data.draft
+  );
+
+  const categories = ['aktion', 'sortiment', 'tipps'] as const;
+
+  return categories.flatMap(cat => {
+    const posts = allPosts
+      .filter((p: any) => p.data.category === cat)
+      .sort((a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+    return paginate(posts, {
+      params: { category: cat },
+      pageSize: 6,
+    }).map((p: any) => ({
+      ...p,
+      params: {
+        category: cat,
+        page: p.params.page === '1' ? undefined : p.params.page,
+      },
+    }));
+  });
+}
+
+const { page } = Astro.props as any;
+const { category } = Astro.params as any;
+const posts = page.data;
+
+const catMeta = {
+  aktion:    { label: 'Aktion',    emoji: '⚡', cls: 'bg-olive/10 text-olive border-olive/25',  desc: 'Aktuelle Sonderangebote und Aktionspreise' },
+  sortiment: { label: 'Sortiment', emoji: '🌿', cls: 'bg-ink/[0.06] text-ink/72 border-line',  desc: 'Neuigkeiten aus unserem Produktsortiment' },
+  tipps:     { label: 'Tipps & Service', emoji: '💡', cls: 'bg-cream text-ink/72 border-line', desc: 'Praktische Tipps für Ihren Gastronomiebetrieb' },
+} as const;
+
+const m = catMeta[category as keyof typeof catMeta];
+
+const catBanners = {
+  aktion:    '/assets/aktuelles-aktion.webp',
+  sortiment: '/assets/aktuelles-sortiment.webp',
+  tipps:     '/assets/aktuelles-tipps-v2.webp',
+} as const;
+const catBanner = catBanners[category as keyof typeof catBanners];
+
+const allPostsForCounts = await getCollection('aktuelles', ({ data }: any) =>
+  !data.archived && !data.draft
+);
+const catCounts = {
+  aktion:    allPostsForCounts.filter((p: any) => p.data.category === 'aktion').length,
+  sortiment: allPostsForCounts.filter((p: any) => p.data.category === 'sortiment').length,
+  tipps:     allPostsForCounts.filter((p: any) => p.data.category === 'tipps').length,
+};
+
+function fmtDate(d: Date) {
+  return d.toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const pageTitle = `${m.label} — Aktuelles | Alero Handels GmbH`;
+---
+
+<Layout title={pageTitle} description={m.desc}>
+  <PageHeader
+    title={m.label}
+    subtitle={m.desc}
+    image={catBanner}
+    imageAlt={m.label}
+    imagePosition={category === 'tipps' ? 'center top' : '70% center'}
+    crumbs={[
+      { label: 'Aktuelles', href: '/aktuelles' },
+      { label: m.label },
+    ]}
+  />
+
+  <section class="bg-paper">
+    <div class="max-w-[1400px] mx-auto px-6 py-12 md:py-16">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- Main -->
+        <div class="lg:col-span-8">
+
+          <!-- Filter bar — ссылки -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <a href="/aktuelles/" class="filter-btn">Alle</a>
+            <a href="/aktuelles/aktion/" class:list={["filter-btn", { "filter-btn-active": category === 'aktion' }]}>⚡ Aktion</a>
+            <a href="/aktuelles/sortiment/" class:list={["filter-btn", { "filter-btn-active": category === 'sortiment' }]}>🌿 Sortiment</a>
+            <a href="/aktuelles/tipps/" class:list={["filter-btn", { "filter-btn-active": category === 'tipps' }]}>💡 Tipps & Service</a>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-8 h-px bg-olive/40"></span>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-ink/40 font-semibold">
+              {m.label}{page.lastPage > 1 ? ` — Seite ${page.currentPage}` : ''}
+            </span>
+          </div>
+
+          <!-- Posts grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {posts.map((post: any, i: number) => (
+              <a
+                href={`/aktuelles/${post.id}`}
+                class="group bg-white border border-line rounded-sm overflow-hidden flex flex-col"
+                style={`transition-delay:${(i % 2) * 60}ms`}
+              >
+                <div class="aspect-[3/2] relative overflow-hidden">
+                  <img
+                    src={post.data.heroImage
+                      ? post.data.heroImage
+                      : post.data.productSlug
+                        ? `/assets/category-banners/${post.data.productSlug}.webp`
+                        : '/assets/aktuelles-tipps-v2.webp'}
+                    alt={post.data.title}
+                    class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  >
+                  <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(14,9,5,0.45) 0%, transparent 60%);"></div>
+                  <span class={`absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm border ${m.cls}`}>
+                    {m.emoji} {m.label}
+                  </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                  <time class="text-[11px] uppercase tracking-[0.15em] text-ink/40 font-semibold mb-3" datetime={post.data.pubDate.toISOString()}>
+                    {fmtDate(post.data.pubDate)}
+                  </time>
+                  <h2 class="font-display font-bold text-[22px] text-ink leading-tight mb-3 flex-1 group-hover:text-olive transition">
+                    {post.data.title}
+                  </h2>
+                  <p class="text-[16px] text-ink/72 leading-relaxed mb-4 line-clamp-2">{post.data.description}</p>
+                  <div class="text-[12px] font-semibold text-olive uppercase tracking-wider">Mehr lesen →</div>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <!-- Pagination -->
+          {page.lastPage > 1 && (
+            <nav class="mt-10 flex flex-col items-center gap-3">
+              <div class="flex items-center gap-2">
+                {page.url.prev && (
+                  <a href={page.url.prev} class="w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold bg-white border border-line text-ink/65 hover:border-olive hover:text-olive transition">←</a>
+                )}
+                {Array.from({ length: page.lastPage }, (_, i) => i + 1).map(n => {
+                  const url = n === 1 ? `/aktuelles/${category}/` : `/aktuelles/${category}/${n}`;
+                  const isCurrent = n === page.currentPage;
+                  return (
+                    <a
+                      href={url}
+                      class={`w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold transition ${isCurrent ? 'bg-olive text-white' : 'bg-white border border-line text-ink/65 hover:border-olive hover:text-olive'}`}
+                      aria-current={isCurrent ? 'page' : undefined}
+                    >{n}</a>
+                  );
+                })}
+                {page.url.next && (
+                  <a href={page.url.next} class="w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold bg-white border border-line text-ink/65 hover:border-olive hover:text-olive transition">→</a>
+                )}
+              </div>
+              <p class="text-[11px] text-ink/40 uppercase tracking-wider">Seite {page.currentPage} von {page.lastPage}</p>
+            </nav>
+          )}
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-8 space-y-5">
+          <div class="bg-white border border-line rounded-sm p-6">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Kategorien</div>
+            <ul class="space-y-0.5">
+              {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+                const mm = catMeta[key];
+                const isActive = key === category;
+                return (
+                  <li>
+                    <a
+                      href={`/aktuelles/${key}/`}
+                      class={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm transition ${isActive ? 'bg-olive/10' : 'hover:bg-paper'}`}
+                    >
+                      <span class="flex items-center gap-2">
+                        <span class="text-base">{mm.emoji}</span>
+                        <span class={`text-[16px] font-medium ${isActive ? 'text-olive font-semibold' : 'text-ink/75'}`}>{mm.label}</span>
+                      </span>
+                      <span class="text-[11px] font-semibold text-ink/40 bg-ink/[0.05] px-2 py-0.5 rounded-full">{catCounts[key]}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div class="bg-[#efeae0] rounded-sm p-7">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-olive font-semibold mb-2">Newsletter</div>
+            <h3 class="font-display font-bold text-xl leading-tight mb-2 text-ink">Neue Angebote nicht verpassen</h3>
+            <p class="text-ink/68 text-[16px] mb-5">E-Mail eintragen — wir informieren bei neuen Aktionen.</p>
+            <input type="email" placeholder="ihre@email.at" disabled class="w-full bg-paper border border-line rounded-sm px-4 py-3 text-[16px] text-ink placeholder:text-ink/35 cursor-not-allowed mb-3"/>
+            <button disabled class="w-full bg-olive text-white font-semibold px-5 py-3.5 rounded-sm text-[16px] opacity-60 cursor-not-allowed">Anmelden</button>
+            <p class="text-[11px] text-ink/40 text-center uppercase tracking-wider mt-4">Anmeldung in Kürze verfügbar</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-btn {
+    display: inline-block;
+    cursor: pointer;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid var(--color-line);
+    background: white;
+    color: var(--color-ink);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .filter-btn:hover,
+  .filter-btn-active {
+    background: var(--color-olive);
+    color: white;
+    border-color: var(--color-olive);
+  }
+</style>

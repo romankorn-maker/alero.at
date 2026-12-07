@@ -3,7 +3,7 @@ title: "Bestellung heute, Lieferung morgen — so funktioniert die Alero App"
 description: "Wie unsere App und das Zentrallager Wien zusammenspielen, damit Sie innerhalb von 24 Stunden beliefert werden."
 pubDate: 2026-03-20
 category: tipps
-archived: false
+archived: true
 draft: false
 ---
 

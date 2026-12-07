@@ -3,11 +3,14 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyBanner from '../components/StickyBanner.astro';
+import { t, type Lang } from '../i18n/translations';
+
 interface Props {
   title: string;
   description: string;
   canonical?: string;
   ogImage?: string;
+  lang?: Lang;
   bannerPrefix?: string;
   bannerMessage?: string;
 }
@@ -16,13 +19,17 @@ const {
   description,
   canonical,
   ogImage,
-  bannerPrefix = 'Frühlingsangebot:',
-  bannerMessage = 'Tiefkühlprodukte bis −20% — bis 30. April in der App',
+  lang = 'de',
+  bannerPrefix,
+  bannerMessage,
 } = Astro.props;
+
 const currentPath = Astro.url.pathname;
+const htmlLang = lang === 'en' ? 'en' : 'de-AT';
+const ogLocale = lang === 'en' ? 'en_GB' : 'de_AT';
 ---
 <!doctype html>
-<html lang="de-AT">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,9 +40,14 @@ const currentPath = Astro.url.pathname;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_AT" />
+    <meta property="og:locale" content={ogLocale} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <!-- hreflang alternates -->
+    {lang === 'de' && <link rel="alternate" hreflang="de" href={`https://alero.at${currentPath}`} />}
+    {lang === 'de' && <link rel="alternate" hreflang="en" href={`https://alero.at/en${currentPath === '/' ? '' : currentPath}`} />}
+    {lang === 'en' && <link rel="alternate" hreflang="en" href={`https://alero.at${currentPath}`} />}
+    {lang === 'en' && <link rel="alternate" hreflang="de" href={`https://alero.at${currentPath.replace(/^\/en/, '') || '/'}`} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -45,10 +57,14 @@ const currentPath = Astro.url.pathname;
     <slot name="head" />
   </head>
   <body class="bg-paper text-ink">
-    <Header currentPath={currentPath} />
+    <Header currentPath={currentPath} lang={lang} />
     <slot />
-    <Footer />
-    <StickyBanner prefix={bannerPrefix} message={bannerMessage} />
+    <Footer lang={lang} />
+    <StickyBanner
+      prefix={bannerPrefix ?? t(lang, 'banner.prefix')}
+      message={bannerMessage ?? t(lang, 'banner.message')}
+      ctaLabel={t(lang, 'banner.cta')}
+    />
     <script>
       const reveals = document.querySelectorAll(".reveal");
       const io = new IntersectionObserver((entries) => {

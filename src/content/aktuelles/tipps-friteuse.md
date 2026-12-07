@@ -3,7 +3,7 @@ title: "5 Tipps zur Fritteusenreinigung im Gastrobetrieb"
 description: "Saubere Fritteusen verlängern die Ölstandzeit und sichern die Qualität Ihrer Speisen. Fünf praktische Tipps für die professionelle Reinigung — von der Tagesroutine bis zur Tiefenreinigung."
 pubDate: 2026-04-20
 category: tipps
-archived: false
+archived: true
 draft: false
 ---
 

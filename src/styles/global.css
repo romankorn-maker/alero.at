@@ -71,6 +71,8 @@
   .prod-card { transition: transform 0.4s cubic-bezier(.2,.7,.2,1), box-shadow 0.4s, border-color 0.4s; }
   .prod-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px -4px rgba(26,16,8,0.06), 0 24px 48px -20px rgba(61,168,79,0.25); border-color: rgba(61,168,79,0.5); }
   .prod-card:hover .prod-arrow { transform: translateX(4px); }
+  .prod-card-bg { transition: opacity 0.5s ease, transform 0.5s ease; }
+  .prod-card:hover .prod-card-bg { opacity: 0.26; transform: scale(1.04); }
   .prod-arrow { transition: transform 0.3s; }
 
   /* ── Hero number ── */
@@ -119,13 +121,63 @@
     to   { opacity: 1; transform: translateY(-50%) translateX(0) scale(1); }
   }
 
+  /* ── Hero responsive height ── */
+  /* CSS custom property set by JS so Hero knows current header + banner height */
+  :root {
+    --header-h: 112px; /* fallback: topbar ~48px + navbar ~64px */
+    --banner-h: 56px;  /* sticky banner */
+  }
+  .hero-section {
+    min-height: calc(100svh - var(--header-h) - var(--banner-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+  }
+
+  /* ── Hero H1: clamp by viewport height so it always fits ──
+     At 100svh ≈ 900px → 64px; at 100svh ≈ 700px (125% zoom) → ~50px; min 36px mobile */
+  .hero-h1 {
+    font-size: clamp(36px, 7svh, 72px);
+  }
+  .hero-desc {
+    font-size: clamp(14px, 1.8svh, 18px);
+  }
+  @media (max-width: 767px) {
+    .hero-h1  { font-size: clamp(30px, 9vw, 48px); }
+    .hero-desc { font-size: 15px; }
+  }
+
   /* ── Sticky banner slide-in ── */
   .sticky-banner { transition: transform 0.4s ease; }
   .sticky-banner.hide { transform: translateY(100%); }
 
+  /* ── StickyBanner: one-line on mobile, max 56px ── */
+  @media (max-width: 767px) {
+    .sticky-banner .max-w-\[1400px\] { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .sticky-banner .text-\[16px\] { font-size: 13px; }
+    .sticky-banner .text-\[12px\] { font-size: 11px; padding: 0.25rem 0.6rem; }
+  }
 
   /* -- Hero banner image layer -- */
   .hero-banner-image { opacity: 0.92; transform: scale(1.02); transition: opacity 0.45s ease, transform 7s ease; }
   .hero-banner-image.is-changing { opacity: 0; }
   .hero-bg:hover .hero-banner-image { transform: scale(1.045); }
   .hero-copy-panel { text-shadow: 0 14px 34px rgba(0,0,0,0.38); }
+
+  /* ── Contrast: small muted labels → 4.5:1 on #f7f5f0 ── */
+  /* ink/50 = #89827c (3.47:1) → bump to ink/68 ≈ #6f6458 (4.53:1) */
+  .text-ink\/50 { color: rgba(26,16,8,0.68) !important; }
+  .text-ink\/60 { color: rgba(26,16,8,0.72) !important; }
+  /* Keep 72+ ratios fine — ink/72 is already >4.5 */
+
+  /* ── Touch targets: footer links ── */
+  footer a, footer button { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* ── prefers-reduced-motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+    .marquee-track { animation: none !important; }
+    .hero-banner-image { transition: opacity 0.1s !important; transform: none !important; }
+    .slide { transition: none !important; }
+    .animate-pulse { animation: none !important; }
+  }

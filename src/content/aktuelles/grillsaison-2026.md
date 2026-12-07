@@ -3,7 +3,7 @@ title: "Grillsaison 2026: Was Gastronomen jetzt vorbestellen sollten"
 description: "Frühe Bestellung sichert Verfügbarkeit. Unser Grill-Sortiment im Überblick — von Brennholz bis Holzkohle."
 pubDate: 2026-04-10
 category: sortiment
-archived: false
+archived: true
 draft: false
 ---
 

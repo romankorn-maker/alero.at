@@ -11,6 +11,7 @@ const aktuelles = defineCollection({
     heroImage: z.string().optional(),
     archived: z.boolean().default(false),
     draft: z.boolean().default(false),
+    productSlug: z.string().optional(),
   }),
 });
 

@@ -1,0 +1,208 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  const allPosts = await getCollection('aktuelles', ({ data }: any) =>
+    !data.archived && !data.draft
+  );
+  const posts = allPosts.sort(
+    (a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  const pages = paginate(posts, { pageSize: 7 });
+  return pages.map((p: any) => ({
+    ...p,
+    params: { page: p.params.page === '1' ? undefined : p.params.page },
+  }));
+}
+
+const { page } = Astro.props as any;
+const posts = page.data;
+
+const catMeta = {
+  aktion:    { label: 'Promotion', cls: 'bg-olive/10 text-olive border-olive/25',  emoji: '⚡', note: 'temporary' },
+  sortiment: { label: 'Range',     cls: 'bg-ink/[0.06] text-ink/72 border-line',   emoji: '🌿', note: 'permanent' },
+  tipps:     { label: 'Tips',      cls: 'bg-cream text-ink/72 border-line',         emoji: '💡', note: 'permanent' },
+} as const;
+
+const allPostsForCounts = await getCollection('aktuelles', ({ data }: any) =>
+  !data.archived && !data.draft
+);
+const catCounts = {
+  aktion:    allPostsForCounts.filter((p: any) => p.data.category === 'aktion').length,
+  sortiment: allPostsForCounts.filter((p: any) => p.data.category === 'sortiment').length,
+  tipps:     allPostsForCounts.filter((p: any) => p.data.category === 'tipps').length,
+};
+const recentPosts = allPostsForCounts
+  .sort((a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const isFirstPage = page.currentPage === 1;
+const featuredAktion = isFirstPage
+  ? posts.find((p: any) => p.data.category === 'aktion') ?? null
+  : null;
+const mainPosts = featuredAktion
+  ? posts.filter((p: any) => p.id !== featuredAktion.id)
+  : posts;
+
+function fmtDate(d: Date) {
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const pageTitle = page.currentPage === 1
+  ? 'News & Promotions — Alero Handels GmbH'
+  : `News — Page ${page.currentPage} | Alero Handels GmbH`;
+---
+
+<Layout
+  title={pageTitle}
+  description="Current news, special offers and practical tips for hospitality and trade customers of Alero Handels GmbH in Vienna."
+  lang="en"
+>
+  <PageHeader
+    title="News"
+    subtitle="News, Offers & Tips"
+    image="/assets/banner-aktuelles.webp"
+    imageAlt="Alero Handels GmbH — international wholesale with own warehouse in Vienna"
+  />
+
+  <section class="bg-paper">
+    <div class="max-w-[1400px] mx-auto px-6 py-12 md:py-16">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- Left column -->
+        <div class="lg:col-span-8">
+          <div class="reveal flex flex-wrap gap-2 mb-8">
+            <a href="/en/aktuelles/" class="filter-btn filter-btn-active">All</a>
+            <a href="/en/aktuelles/aktion/" class="filter-btn">⚡ Promotion</a>
+            <a href="/en/aktuelles/sortiment/" class="filter-btn">🌿 Range</a>
+            <a href="/en/aktuelles/tipps/" class="filter-btn">💡 Tips & Service</a>
+          </div>
+
+          {featuredAktion && (
+            <div class="featured-section mb-10">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-olive font-semibold">Current now</span>
+                <span class="flex-1 h-px bg-olive/30"></span>
+              </div>
+              <a href={`/aktuelles/${featuredAktion.id}`} class="prod-card group reveal block bg-white border-2 border-olive/30 rounded-sm p-7 md:p-9">
+                <div class="flex items-center justify-between mb-5">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-sm border bg-olive/10 text-olive border-olive/25">⚡ Promotion</span>
+                  <time class="text-[12px] text-ink/40 tabular" datetime={featuredAktion.data.pubDate.toISOString()}>{fmtDate(featuredAktion.data.pubDate)}</time>
+                </div>
+                <h2 class="font-display font-bold text-[28px] md:text-[34px] text-ink leading-tight mb-4">{featuredAktion.data.title}</h2>
+                <p class="text-[16px] text-ink/72 leading-relaxed mb-6">{featuredAktion.data.description}</p>
+                <div class="flex items-center gap-2 text-[16px] font-semibold text-olive uppercase tracking-wider">View now <span class="prod-arrow inline-block">→</span></div>
+              </a>
+            </div>
+          )}
+
+          <div class="reveal flex items-center gap-3 mb-6">
+            <span class="w-8 h-px bg-olive/40"></span>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-ink/40 font-semibold">
+              {isFirstPage ? 'All posts' : `Page ${page.currentPage}`}
+            </span>
+          </div>
+
+          <div class="posts-grid grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {mainPosts.map((post: any, i: number) => {
+              const m = catMeta[post.data.category as keyof typeof catMeta];
+              return (
+                <a href={`/aktuelles/${post.id}`} data-cat={post.data.category} class="prod-card group reveal bg-white border border-line rounded-sm p-7 flex flex-col" style={`transition-delay:${(i % 2) * 60}ms`}>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class={`text-[11px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-sm border ${m.cls}`}>{m.emoji} {m.label}</span>
+                    <time class="text-[12px] text-ink/40 tabular" datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+                  </div>
+                  <h2 class="font-display font-bold text-[22px] text-ink leading-tight mb-3 flex-1">{post.data.title}</h2>
+                  <p class="text-[16px] text-ink/72 leading-relaxed mb-6 line-clamp-3">{post.data.description}</p>
+                  <div class="flex items-center gap-2 text-[12px] font-semibold text-olive uppercase tracking-wider">Read more <span class="prod-arrow inline-block">→</span></div>
+                </a>
+              );
+            })}
+          </div>
+
+          {page.lastPage > 1 && (
+            <nav class="mt-10 flex flex-col items-center gap-3" aria-label="Page navigation">
+              <div class="flex items-center gap-2">
+                {page.url.prev && <a href={page.url.prev} class="w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold bg-white border border-line text-ink/65 hover:border-olive hover:text-olive transition">←</a>}
+                {Array.from({ length: page.lastPage }, (_, i) => i + 1).map(n => {
+                  const url = n === 1 ? '/en/aktuelles/' : `/en/aktuelles/${n}`;
+                  const isCurrent = n === page.currentPage;
+                  if (Math.abs(n - page.currentPage) > 2 && n !== 1 && n !== page.lastPage) {
+                    if (n === page.currentPage - 3 || n === page.currentPage + 3) return <span class="w-10 h-10 flex items-center justify-center text-[16px] text-ink/30 select-none">…</span>;
+                    return null;
+                  }
+                  return <a href={url} class={`w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold transition ${isCurrent ? 'bg-olive text-white' : 'bg-white border border-line text-ink/65 hover:border-olive hover:text-olive'}`} aria-current={isCurrent ? 'page' : undefined}>{n}</a>;
+                })}
+                {page.url.next && <a href={page.url.next} class="w-10 h-10 rounded-sm flex items-center justify-center text-[16px] font-semibold bg-white border border-line text-ink/65 hover:border-olive hover:text-olive transition">→</a>}
+              </div>
+              <p class="text-[11px] text-ink/40 uppercase tracking-wider">Page {page.currentPage} of {page.lastPage}</p>
+            </nav>
+          )}
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-8 space-y-5">
+          <div class="reveal bg-white border border-line rounded-sm p-6">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Categories</div>
+            <ul class="sidebar-cats space-y-0.5">
+              {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+                const m = catMeta[key];
+                return (
+                  <li>
+                    <a href={`/en/aktuelles/${key}/`} class="sidebar-cat-label flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm hover:bg-paper transition">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="text-base leading-none">{m.emoji}</span>
+                        <span class="text-[16px] font-medium text-ink/75">{m.label}</span>
+                        <span class="text-[10px] text-ink/35 font-normal whitespace-nowrap">{m.note}</span>
+                      </span>
+                      <span class="flex-shrink-0 text-[11px] font-semibold text-ink/40 tabular bg-ink/[0.05] px-2 py-0.5 rounded-full">{catCounts[key]}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div class="reveal bg-white border border-line rounded-sm p-6" style="transition-delay:80ms">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Recent posts</div>
+            <ul class="divide-y divide-line">
+              {recentPosts.map((post: any) => {
+                const m = catMeta[post.data.category as keyof typeof catMeta];
+                return (
+                  <li>
+                    <a href={`/aktuelles/${post.id}`} class="flex flex-col gap-1.5 py-3.5 group">
+                      <span class={`self-start text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-sm border ${m.cls}`}>{m.emoji} {m.label}</span>
+                      <span class="text-[16px] font-semibold text-ink group-hover:text-olive transition leading-snug">{post.data.title}</span>
+                      <time class="text-[11px] text-ink/38" datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div class="reveal bg-[#efeae0] rounded-sm p-7" style="transition-delay:160ms">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-olive font-semibold mb-2">Newsletter</div>
+            <h3 class="font-display font-bold text-xl leading-tight mb-2 text-ink">Don't miss new offers</h3>
+            <p class="text-ink/68 text-[16px] mb-5">Enter your email — we'll notify you of new promotions.</p>
+            <div class="space-y-3">
+              <input type="email" placeholder="your@email.com" disabled class="w-full bg-paper border border-line rounded-sm px-4 py-3 text-[16px] text-ink placeholder:text-ink/35 cursor-not-allowed" />
+              <button type="button" disabled class="w-full bg-olive text-white font-semibold px-5 py-3.5 rounded-sm text-[16px] opacity-60 cursor-not-allowed">Subscribe</button>
+            </div>
+            <p class="text-[11px] text-ink/40 text-center uppercase tracking-wider mt-4">Sign-up coming soon</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-btn { display: inline-block; cursor: pointer; padding: 0.5rem 1.125rem; font-size: 0.8125rem; font-weight: 600; border-radius: 2px; border: 1px solid var(--color-line); background: white; color: var(--color-ink); transition: background 0.2s, color 0.2s, border-color 0.2s; user-select: none; }
+  .filter-btn:hover { border-color: var(--color-olive); color: var(--color-olive); }
+  .filter-btn-active { background: var(--color-olive); color: white; border-color: var(--color-olive); }
+  .sidebar-cat-label { transition: background 0.15s; }
+  .sidebar-cat-label:hover { background: var(--color-paper); }
+</style>

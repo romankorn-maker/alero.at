@@ -3,7 +3,7 @@ title: "Frühlingsangebot: Sonnenblumenöl & Grillsortiment −15%"
 description: "Bis 31. Mai profitieren Sie von 15 % Rabatt auf unser gesamtes Sonnenblumenöl-Sortiment sowie auf ausgewählte Grillartikel. Ideal für die Sommervorbereitung Ihres Gastronomiebetriebs."
 pubDate: 2026-05-01
 category: aktion
-archived: false
+archived: true
 draft: false
 ---
 

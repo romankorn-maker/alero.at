@@ -11,8 +11,9 @@ interface Props {
   ghost?: string;
   image?: string;
   imageAlt?: string;
+  imagePosition?: string;
 }
-const { title, titleAccent, subtitle, crumbs, ghost, image, imageAlt = '' } = Astro.props;
+const { title, titleAccent, subtitle, crumbs, ghost, image, imageAlt = '', imagePosition = '70% center' } = Astro.props;
 
 const trail: Crumb[] =
   crumbs && crumbs.length
@@ -28,7 +29,7 @@ const trail: Crumb[] =
           src={image}
           alt={imageAlt}
           class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-          style="object-position: 70% center;"
+          style={`object-position: ${imagePosition};`}
         />
         {/* darken for text legibility on the left, products stay visible on the right */}
         <div
@@ -50,7 +51,7 @@ const trail: Crumb[] =
 
   {!image && <div class="absolute top-8 left-8 w-32 ticks opacity-50"></div>}
 
-  <div class="max-w-[1280px] mx-auto px-6 md:px-8 pt-32 md:pt-36 pb-14 md:pb-20 relative z-10">
+  <div class="max-w-[1400px] mx-auto px-6 pt-32 md:pt-36 pb-14 md:pb-20 relative z-10">
     <nav aria-label="Brotkrümelnavigation" class="reveal mb-7">
       <ol class="flex flex-wrap items-center gap-2.5 text-[12px] uppercase tracking-[0.16em]">
         {trail.map((c, i) => (
@@ -72,7 +73,7 @@ const trail: Crumb[] =
     </h1>
 
     {subtitle && (
-      <p class="reveal mt-6 text-white/70 text-[16px] md:text-[18px] leading-[1.7] max-w-[60ch]" style="transition-delay:80ms">
+      <p class="reveal mt-6 text-white/70 text-[17px] md:text-[18px] leading-[1.7] max-w-[60ch]" style="transition-delay:80ms">
         {subtitle}
       </p>
     )}

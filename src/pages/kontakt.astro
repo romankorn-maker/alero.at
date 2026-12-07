@@ -9,9 +9,9 @@ import PageHeader from '../components/PageHeader.astro';
 const WEB3FORMS_ACCESS_KEY = 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
 
 const inputBase =
-  'w-full bg-paper border border-line rounded-sm px-4 py-3 text-[14px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-olive focus:ring-2 focus:ring-olive/20 transition';
+  'w-full bg-paper border border-line rounded-sm px-4 py-3 text-[16px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-olive focus:ring-2 focus:ring-olive/20 transition';
 const labelBase =
-  'block text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/55 mb-2';
+  'block text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/68 mb-2';
 ---
 
 <Layout
@@ -29,7 +29,7 @@ const labelBase =
 
   <!-- ── FORM + SIDEBAR ─────────────────────────────────────────────── -->
   <section class="bg-paper">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-8 py-20 md:py-28">
+    <div class="max-w-[1400px] mx-auto px-6 py-10 md:py-14">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         <!-- Form -->
@@ -38,7 +38,7 @@ const labelBase =
             <h2 class="font-display font-bold text-ink text-3xl md:text-[36px] leading-tight mb-2">
               Schreiben Sie uns
             </h2>
-            <p class="text-ink/60 text-[15px] mb-8">Wir antworten innerhalb eines Werktages.</p>
+            <p class="text-ink/72 text-[16px] mb-8">Wir antworten innerhalb eines Werktages.</p>
 
             <form id="kontaktform" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
               <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
@@ -78,7 +78,7 @@ const labelBase =
                   <span class="tk-track relative w-11 h-6 rounded-full bg-ink/15 transition-colors duration-300 flex-shrink-0">
                     <span class="tk-dot absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300"></span>
                   </span>
-                  <span class="text-[14px] font-semibold text-ink">Möchten Sie Neukunde werden?</span>
+                  <span class="text-[16px] font-semibold text-ink">Möchten Sie Neukunde werden?</span>
                 </label>
 
                 <div class="grid grid-rows-[0fr] peer-checked:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out">
@@ -108,7 +108,7 @@ const labelBase =
               <div class="flex flex-col sm:flex-row sm:items-center gap-5 pt-2">
                 <button
                   type="submit"
-                  class="group bg-olive hover:bg-leaf transition text-white font-semibold px-7 py-4 rounded-sm flex items-center justify-center gap-3 text-[14px] disabled:opacity-60 disabled:cursor-not-allowed"
+                  class="group bg-olive hover:bg-leaf transition text-white font-semibold px-7 py-4 rounded-sm flex items-center justify-center gap-3 text-[16px] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <span class="btn-label">Nachricht senden</span>
                   <svg class="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -120,10 +120,10 @@ const labelBase =
               </div>
 
               <!-- Status messages -->
-              <div id="form-success" class="hidden rounded-sm bg-olive/10 border border-olive/30 px-5 py-4 text-[14px] text-ink">
+              <div id="form-success" class="hidden rounded-sm bg-olive/10 border border-olive/30 px-5 py-4 text-[16px] text-ink">
                 <strong class="font-semibold">Vielen Dank!</strong> Ihre Nachricht ist bei uns eingegangen — wir melden uns innerhalb eines Werktages.
               </div>
-              <div id="form-error" class="hidden rounded-sm bg-[#faece7] border border-[#f3d4c8] px-5 py-4 text-[14px] text-ink">
+              <div id="form-error" class="hidden rounded-sm bg-[#faece7] border border-[#f3d4c8] px-5 py-4 text-[16px] text-ink">
                 Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder rufen Sie uns an unter
                 <a href="tel:+436765946200" class="text-olive font-semibold">+43 676 5946200</a>.
               </div>
@@ -137,7 +137,7 @@ const labelBase =
             <div class="text-[11px] uppercase tracking-[0.2em] text-olive font-semibold mb-1">Kontaktdaten</div>
             <div class="font-display font-bold text-2xl leading-tight mb-7">Alero Handels GmbH · Wien</div>
 
-            <div class="space-y-6 text-[14px]">
+            <div class="space-y-6 text-[16px]">
               <div>
                 <div class="text-[11px] uppercase tracking-[0.16em] text-white/40 font-semibold mb-2">Adresse</div>
                 <address class="not-italic text-white/80 leading-[1.8]">
@@ -157,7 +157,7 @@ const labelBase =
 
               <div class="pt-5 border-t border-white/10">
                 <div class="text-[11px] uppercase tracking-[0.16em] text-white/40 font-semibold mb-2">Firmendaten</div>
-                <div class="text-white/65 text-[13px] leading-[1.8]">
+                <div class="text-white/65 text-[16px] leading-[1.8]">
                   UID: <span class="tabular">ATU64668309</span><br>
                   FN: <span class="tabular">320642 h</span> · Handelsgericht Wien
                 </div>
@@ -169,9 +169,9 @@ const labelBase =
           <div class="mt-6 rounded-sm overflow-hidden">
             <div id="map-placeholder" class="h-[220px] flex flex-col items-center justify-center text-center px-6">
               <svg class="w-7 h-7 text-olive mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <div class="font-display font-semibold text-ink text-[17px]">Dassanowskyweg 16a, 1220 Wien</div>
-              <p class="text-[12px] text-ink/50 mt-1 mb-4 max-w-[34ch] mx-auto">Karte wird erst nach Ihrer Zustimmung von Google geladen.</p>
-              <button id="map-load" type="button" class="bg-olive hover:bg-leaf transition text-white text-[13px] font-semibold px-5 py-2.5 rounded-sm">
+              <div class="font-display font-semibold text-ink text-[18px]">Dassanowskyweg 16a, 1220 Wien</div>
+              <p class="text-[12px] text-ink/65 mt-1 mb-4 max-w-[34ch] mx-auto">Karte wird erst nach Ihrer Zustimmung von Google geladen.</p>
+              <button id="map-load" type="button" class="bg-olive hover:bg-leaf transition text-white text-[16px] font-semibold px-5 py-2.5 rounded-sm">
                 Karte laden
               </button>
               <a href="https://www.google.com/maps/dir/?api=1&destination=Dassanowskyweg+16a,+1220+Wien" target="_blank" rel="noopener" class="block mt-3 text-[12px] text-olive hover:text-ink transition font-medium">Route planen →</a>
@@ -185,7 +185,7 @@ const labelBase =
 
   <!-- ── CTA: lieber anrufen ────────────────────────────────────────── -->
   <section class="bg-[#efeae0]">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-8 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 pb-20 md:pb-28">
       <div class="reveal border-t border-ink/10 pt-14 md:pt-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
         <div class="max-w-[52ch]">
           <div class="inline-flex items-center gap-2.5 mb-4">
@@ -195,7 +195,7 @@ const labelBase =
           <h2 class="font-display font-bold text-ink text-3xl md:text-[40px] leading-[1.05] mb-4">
             Wir beraten Sie gerne <span class="font-serif italic font-normal text-olive">persönlich</span>
           </h2>
-          <p class="text-ink/65 text-[15px] leading-[1.7]">
+          <p class="text-ink/76 text-[16px] leading-[1.7]">
             Rufen Sie uns an — wir erklären Ihnen alles zu Sortiment, Lieferung und App in einem kurzen Gespräch.
           </p>
           <div class="text-[12px] uppercase tracking-[0.16em] text-ink/40 mt-5">Mo–Do 8–17 · Fr 8–16</div>
