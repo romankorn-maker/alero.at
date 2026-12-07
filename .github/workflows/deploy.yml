@@ -1,7 +1,8 @@
-name: Build and publish to deploy branch
+name: Build source and publish site to main
 on:
   push:
-    branches: [main]
+    branches: [source]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -15,12 +16,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Push dist to deploy branch
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Replace main with built site
         run: |
-          cd dist
-          git init -b deploy
+          cd site
+          git rm -rq .
+          cp -r ../dist/. .
+          git add -A
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add -A
-          git commit -m "deploy ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+          git diff --cached --quiet || git commit -m "deploy ${GITHUB_SHA}"
+          git push origin main
