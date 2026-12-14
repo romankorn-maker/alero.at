@@ -11,10 +11,10 @@ const allPosts = await getCollection('aktuelles', ({ data }: any) =>
 const sorted = allPosts.sort(
   (a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const categories = ['aktion', 'sortiment', 'tipps'] as const;
-const posts = categories
-  .map(cat => sorted.find((p: any) => p.data.category === cat))
-  .filter(Boolean);
+// Startseite: 2 neueste Sortiment-Beiträge + 1 neuester Tipp (Aktion vorerst ausgeblendet)
+const sortimentPosts = sorted.filter((p: any) => p.data.category === 'sortiment');
+const tippsPosts = sorted.filter((p: any) => p.data.category === 'tipps');
+const posts = [sortimentPosts[0], tippsPosts[0], sortimentPosts[1]].filter(Boolean);
 
 const catMeta = {
   aktion:    { label: lang === 'en' ? 'Promotion' : 'Aktion',   cls: 'bg-olive text-white' },
