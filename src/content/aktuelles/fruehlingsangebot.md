@@ -4,7 +4,7 @@ description: "Bis 31. Mai profitieren Sie von 15 % Rabatt auf unser gesamtes Son
 pubDate: 2026-05-01
 category: aktion
 archived: true
-draft: false
+draft: true
 ---
 
 Die Grillsaison steht vor der Tür — und Alero macht's günstig: Bis zum 31. Mai 2026 erhalten alle Bestandskunden **15 % Rabatt** auf unser komplettes Sonnenblumenöl-Sortiment sowie auf ausgewählte Grillartikel. Die Aktion gilt ab einer Bestellmenge von 5 Liter Öl bzw. ab einem Grillsortiment-Warenwert von 80 €.

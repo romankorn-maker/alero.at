@@ -3,8 +3,8 @@ title: "Sommeraktion bis 31. August: ausgewählte Gastro-Artikel zu Vorteilsprei
 description: "Tiefkühlprodukte, Speiseöl, Grillartikel, Verpackung und Hygieneartikel zu Aktionspreisen — für Restaurants, Imbisse und Catering-Betriebe."
 pubDate: 2026-06-01
 category: aktion
-archived: false
-draft: false
+archived: true
+draft: true
 productSlug: tiefkuehlprodukte
 ---
 

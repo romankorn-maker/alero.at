@@ -57,11 +57,11 @@ const translations = {
     'hero.slide4.tab': 'Nuggets, Wedges & Co.',
     'hero.slide4.tabLabel': '04 · Klassiker',
     'hero.viewProducts': 'Sortiment ansehen',
-    'hero.banner.tag': 'Frühlingsangebot · gültig bis 30. April',
+    'hero.banner.tag': 'Tiefkühl · sofort lieferbar',
     'hero.banner.titleA': 'Tiefkühlprodukte',
-    'hero.banner.titleB': 'bis −20% günstiger',
-    'hero.banner.desc': 'Frühlingspreise auf beliebte Positionen aus dem Tiefkühlsortiment. Direkt im Lager Dassanowskyweg — Lieferung innerhalb von 24 Stunden.',
-    'hero.banner.cta': 'Jetzt in der App ansehen',
+    'hero.banner.titleB': 'für Gastro & Handel',
+    'hero.banner.desc': 'Pommes, Wedges und weitere Tiefkühl-Klassiker für die professionelle Küche. Bestellen Sie schnell und planbar in der Alero App.',
+    'hero.banner.cta': 'Tiefkühl in der App ansehen',
 
     // ── ProductGrid ───────────────────────────────────────────────────────
     'products.eyebrow': 'Unser Sortiment',
@@ -139,8 +139,8 @@ const translations = {
     'footer.agb': 'AGB',
 
     // ── StickyBanner ──────────────────────────────────────────────────────
-    'banner.prefix': 'Frühlingsangebot:',
-    'banner.message': 'Tiefkühlprodukte bis −20% — bis 30. April in der App',
+    'banner.prefix': 'Alero App:',
+    'banner.message': 'Das komplette Sortiment mit tagesaktuellen Preisen — jederzeit bequem bestellen.',
     'banner.cta': 'App öffnen →',
   },
 
@@ -195,11 +195,11 @@ const translations = {
     'hero.slide4.tab': 'Nuggets, Wedges & more',
     'hero.slide4.tabLabel': '04 · Classics',
     'hero.viewProducts': 'View range',
-    'hero.banner.tag': 'Spring Offer · valid until 30 April',
+    'hero.banner.tag': 'Frozen · ready to ship',
     'hero.banner.titleA': 'Frozen Products',
-    'hero.banner.titleB': 'up to −20% off',
-    'hero.banner.desc': 'Spring prices on popular frozen items. Direct from our Dassanowskyweg warehouse — delivery within 24 hours.',
-    'hero.banner.cta': 'View now in the app',
+    'hero.banner.titleB': 'for Gastro & Trade',
+    'hero.banner.desc': 'Fries, wedges and other frozen classics for the professional kitchen. Order quickly and reliably via the Alero App.',
+    'hero.banner.cta': 'View frozen range in app',
 
     // ── ProductGrid ───────────────────────────────────────────────────────
     'products.eyebrow': 'Our Range',
@@ -277,8 +277,8 @@ const translations = {
     'footer.agb': 'Terms & Conditions',
 
     // ── StickyBanner ──────────────────────────────────────────────────────
-    'banner.prefix': 'Spring offer:',
-    'banner.message': 'Frozen products up to −20% off — until 30 April in the app',
+    'banner.prefix': 'Alero App:',
+    'banner.message': 'The full range with up-to-date prices — order anytime.',
     'banner.cta': 'Open App →',
   },
 } as const;
