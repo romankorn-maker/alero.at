@@ -11,4 +11,4 @@ Alero Handels GmbH erweitert sein Tiefkühlsortiment zum 1. Juni 2026 um über 3
 
 Alle neuen Artikel sind ab 1. Juni im Zentrallager Dassanowskyweg in Wien auf Lager. Bestellungen können wie gewohnt über die Alero App aufgegeben werden — die neuen Produkte sind dort ab 28. Mai sichtbar und vorbestellbar. Für Gastronomiebetriebe bieten wir auf ausgewählte Neuartikel in den ersten vier Wochen einen Einführungsrabatt von 10 %.
 
-Haben Sie Fragen zu den neuen Produkten oder möchten Sie eine Musterlieferung anfordern? Unser Außendienst steht Ihnen von Montag bis Donnerstag 8–17 Uhr und Freitag 8–16 Uhr zur Verfügung: **+43 676 5946200**. Wir freuen uns auf Ihre Bestellung.
+Haben Sie Fragen zu den neuen Produkten oder möchten Sie eine Musterlieferung anfordern? Unser Außendienst steht Ihnen von Montag bis Donnerstag 8–17 Uhr und Freitag 8–16 Uhr zur Verfügung: **+43 676 5946201**. Wir freuen uns auf Ihre Bestellung.

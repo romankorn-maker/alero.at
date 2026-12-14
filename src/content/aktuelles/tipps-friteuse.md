@@ -13,4 +13,4 @@ Eine sauber gewartete Fritteuse ist nicht nur Pflicht aus Hygienegründen — si
 
 **4. Ölwechsel nach Qualität, nicht nach Kalender.** Ein verlässlicher Indikator ist der Gehalt freier Fettsäuren, der mit kostengünstigen Ölteststreifen gemessen werden kann. Sobald der Wert über 25 % TPM (Totale polare Substanzen) steigt, muss das Öl gewechselt werden — unabhängig davon, wie viele Tage es in Betrieb war. **5. Richtiges Frittieröl wählen.** Hocholsäurereiches Sonnenblumenöl (High Oleic) ist hitzebeständiger und hat eine rund 30–40 % längere Standzeit als Standard-Sonnenblumenöl. Alero bietet High-Oleic-Öl in der praktischen 10-Liter-Gastrokanne — auf Anfrage auch mit Mengenrabatt.
 
-Für alle Reinigungsmittel und Frittieröle aus dem Alero-Sortiment bestellen Sie bequem über die App oder kontaktieren Sie uns direkt unter **+43 676 5946200**.
+Für alle Reinigungsmittel und Frittieröle aus dem Alero-Sortiment bestellen Sie bequem über die App oder kontaktieren Sie uns direkt unter **+43 676 5946201**.

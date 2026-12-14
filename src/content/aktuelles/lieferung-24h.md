@@ -13,4 +13,4 @@ Die App selbst zeigt in Echtzeit an, welche Artikel auf Lager sind und in welche
 
 Für Gastronomen bedeutet das 24-Stunden-Modell in der Praxis: geringerer Lagerbestand vor Ort, weniger gebundenes Kapital in der Vorratshaltung und mehr Planungssicherheit. Statt eine Woche im Voraus auf Vorrat zu bestellen, reicht es, den tatsächlichen Bedarf zwei Tage im Voraus zu erfassen. Das ist besonders für Betriebe mit schwankendem Gästeaufkommen — Saisonrestaurants, Eventlocations, Imbissbetriebe — ein relevanter Vorteil.
 
-Die App ist für iOS und Android verfügbar. Neukunden erhalten nach Vertragsabschluss ihre Zugangsdaten per E-Mail und können in der Regel innerhalb eines Werktages mit der ersten Bestellung beginnen. Bei technischen Fragen zur App steht unser Support unter **+43 676 5946200** zur Verfügung.
+Die App ist für iOS und Android verfügbar. Neukunden erhalten nach Vertragsabschluss ihre Zugangsdaten per E-Mail und können in der Regel innerhalb eines Werktages mit der ersten Bestellung beginnen. Bei technischen Fragen zur App steht unser Support unter **+43 676 5946201** zur Verfügung.

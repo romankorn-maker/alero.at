@@ -66,15 +66,15 @@ export const categories: Category[] = [
   {
     slug: 'oel',
     number: '03',
-    name: 'Sonnenblumenöl & Olivenöl',
+    name: 'Sonnenblumenöl',
     short: 'Eigenmarke alero — in 1 L, 5 L und 10 L Gebinden für Küche und Handel.',
     description:
-      'Sonnenblumenöl unter unserer eigenen Marke alero sowie Olivenöl — in verschiedenen Gebindegrössen für Profiküchen und Einzelhandel.',
+      'Sonnenblumenöl unter unserer eigenen Marke alero — in verschiedenen Gebindegrössen für Profiküchen und Einzelhandel.',
     icon: 'oil',
     iconBg: 'from-cream to-[#f3dcb5]',
     highlight: true,
     badge: 'Eigenmarke',
-    examples: ['alero Sonnenblumenöl 1 L', 'alero Sonnenblumenöl 5 L', 'alero Sonnenblumenöl 10 L', 'Olivenöl'],
+    examples: ['alero Sonnenblumenöl 1 L', 'alero Sonnenblumenöl 5 L', 'alero Sonnenblumenöl 10 L'],
     benefits: ['Eigenmarke alero — gleichbleibende Qualität', 'Gebinde von 1 L bis 10 L', 'Für Friteuse, Küche und Wiederverkauf'],
   },
   {

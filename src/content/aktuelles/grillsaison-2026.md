@@ -13,4 +13,4 @@ Im Alero-Sortiment führen wir Restaurant-Holzkohle in der 10-kg-Großpackung �
 
 Ein konkreter Planungshinweis: Betriebe mit Außengastronomie oder eigenem Catering-Bereich sollten den Bedarf für Juni bis August möglichst in einer Sammelbestellung bis Ende April abdecken. Das reduziert den Aufwand für Nachbestellungen in der Hochsaison und stellt sicher, dass keine Lücken im Betriebsablauf entstehen. Für größere Mengen bieten wir auf Anfrage auch individuelle Konditionsvereinbarungen an.
 
-Fragen zum Grillsortiment oder zur Bestellabwicklung beantwortet unser Außendienst unter **+43 676 5946200** (Mo–Do 8–17 Uhr, Fr 8–16 Uhr). Bestellungen laufen wie gewohnt über die App — dort sind alle Grillprodukte unter der Kategorie „Grillen" gebündelt.
+Fragen zum Grillsortiment oder zur Bestellabwicklung beantwortet unser Außendienst unter **+43 676 5946201** (Mo–Do 8–17 Uhr, Fr 8–16 Uhr). Bestellungen laufen wie gewohnt über die App — dort sind alle Grillprodukte unter der Kategorie „Grillen" gebündelt.
