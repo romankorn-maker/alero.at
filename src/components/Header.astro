@@ -23,6 +23,7 @@ const langSwitchHref = lang === 'de'
   : currentPath.replace(/^\/en/, '') || '/';
 ---
 
+<header class="sticky top-0 z-50">
 <!-- TOP BAR -->
 <div class="bg-paper">
   <div class="max-w-[1400px] mx-auto px-6 py-4 md:py-5 flex items-center justify-between md:justify-start gap-4">
@@ -102,6 +103,7 @@ const langSwitchHref = lang === 'de'
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Mobile menu -->
 <div id="mobile-menu" class="lg:hidden hidden fixed inset-0 z-50 bg-inkdeep flex flex-col">
