@@ -86,7 +86,6 @@ const pageTitle = `${m.label} — Aktuelles | Alero Handels GmbH`;
           <!-- Filter bar — ссылки -->
           <div class="flex flex-wrap gap-2 mb-8">
             <a href="/aktuelles/" class="filter-btn">Alle</a>
-            <a href="/aktuelles/aktion/" class:list={["filter-btn", { "filter-btn-active": category === 'aktion' }]}>⚡ Aktion</a>
             <a href="/aktuelles/sortiment/" class:list={["filter-btn", { "filter-btn-active": category === 'sortiment' }]}>🌿 Sortiment</a>
             <a href="/aktuelles/tipps/" class:list={["filter-btn", { "filter-btn-active": category === 'tipps' }]}>💡 Tipps & Service</a>
           </div>
@@ -169,7 +168,7 @@ const pageTitle = `${m.label} — Aktuelles | Alero Handels GmbH`;
           <div class="bg-white border border-line rounded-sm p-6">
             <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Kategorien</div>
             <ul class="space-y-0.5">
-              {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+              {(['sortiment', 'tipps'] as const).map(key => {
                 const mm = catMeta[key];
                 const isActive = key === category;
                 return (

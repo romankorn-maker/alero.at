@@ -75,7 +75,6 @@ const pageTitle = page.currentPage === 1
         <div class="lg:col-span-8">
           <div class="reveal flex flex-wrap gap-2 mb-8">
             <a href="/en/aktuelles/" class="filter-btn filter-btn-active">All</a>
-            <a href="/en/aktuelles/aktion/" class="filter-btn">⚡ Promotion</a>
             <a href="/en/aktuelles/sortiment/" class="filter-btn">🌿 Range</a>
             <a href="/en/aktuelles/tipps/" class="filter-btn">💡 Tips & Service</a>
           </div>
@@ -147,7 +146,7 @@ const pageTitle = page.currentPage === 1
           <div class="reveal bg-white border border-line rounded-sm p-6">
             <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Categories</div>
             <ul class="sidebar-cats space-y-0.5">
-              {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+              {(['sortiment', 'tipps'] as const).map(key => {
                 const m = catMeta[key];
                 return (
                   <li>

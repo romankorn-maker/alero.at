@@ -82,7 +82,6 @@ const pageTitle = page.currentPage === 1
             <!-- Filter bar — ссылки на категории -->
             <div class="reveal flex flex-wrap gap-2 mb-8">
               <a href="/aktuelles/" class="filter-btn filter-btn-active">Alle</a>
-              <a href="/aktuelles/aktion/" class="filter-btn">⚡ Aktion</a>
               <a href="/aktuelles/sortiment/" class="filter-btn">🌿 Sortiment</a>
               <a href="/aktuelles/tipps/" class="filter-btn">💡 Tipps & Service</a>
             </div>
@@ -209,7 +208,7 @@ const pageTitle = page.currentPage === 1
             <div class="reveal bg-white border border-line rounded-sm p-6">
               <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Kategorien</div>
               <ul class="sidebar-cats space-y-0.5">
-                {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+                {(['sortiment', 'tipps'] as const).map(key => {
                   const m = catMeta[key];
                   return (
                     <li>

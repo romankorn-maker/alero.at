@@ -28,13 +28,13 @@ const translations = {
     'lang.switchLabel': 'Switch to English',
 
     // ── Hero ──────────────────────────────────────────────────────────────
-    'hero.slide1.tag': 'Aktion · Tiefkühl · sofort lieferbar',
+    'hero.slide1.tag': 'Tiefkühl · sofort lieferbar',
     'hero.slide1.titleA': 'Tiefkühlprodukte',
     'hero.slide1.titleB': 'für Gastro & Handel',
     'hero.slide1.desc': 'Pommes, Wedges und weitere Tiefkühl-Klassiker für die professionelle Küche. Bestellen Sie schnell und planbar in der Alero App.',
     'hero.slide1.cta': 'Tiefkühl in der App ansehen',
-    'hero.slide1.tab': 'Tiefkühl bis −20%',
-    'hero.slide1.tabLabel': '01 · Aktion',
+    'hero.slide1.tab': 'Tiefkühlprodukte',
+    'hero.slide1.tabLabel': '01 · Tiefkühl',
     'hero.slide2.tag': 'Eigenmarke · Sonnenblumenöl',
     'hero.slide2.titleA': 'Alero Sonnenblumenöl',
     'hero.slide2.titleB': 'für die Profiküche',
@@ -166,13 +166,13 @@ const translations = {
     'lang.switchLabel': 'Zur deutschen Version wechseln',
 
     // ── Hero ──────────────────────────────────────────────────────────────
-    'hero.slide1.tag': 'Promotion · Frozen · Ready to ship',
+    'hero.slide1.tag': 'Frozen · ready to ship',
     'hero.slide1.titleA': 'Frozen Food',
     'hero.slide1.titleB': 'for Restaurants & Trade',
     'hero.slide1.desc': 'Fries, wedges and other frozen classics for the professional kitchen. Order quickly and reliably via the Alero App.',
     'hero.slide1.cta': 'View frozen range in app',
-    'hero.slide1.tab': 'Frozen up to −20%',
-    'hero.slide1.tabLabel': '01 · Promotion',
+    'hero.slide1.tab': 'Frozen Products',
+    'hero.slide1.tabLabel': '01 · Frozen',
     'hero.slide2.tag': 'Own Brand · Sunflower Oil',
     'hero.slide2.titleA': 'Alero Sunflower Oil',
     'hero.slide2.titleB': 'for the professional kitchen',

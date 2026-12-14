@@ -61,7 +61,6 @@ function fmtDate(d: Date) {
         <div class="lg:col-span-8">
           <div class="flex flex-wrap gap-2 mb-8">
             <a href="/en/aktuelles/" class="filter-btn">All</a>
-            <a href="/en/aktuelles/aktion/" class:list={["filter-btn", { "filter-btn-active": category === 'aktion' }]}>⚡ Promotion</a>
             <a href="/en/aktuelles/sortiment/" class:list={["filter-btn", { "filter-btn-active": category === 'sortiment' }]}>🌿 Range</a>
             <a href="/en/aktuelles/tipps/" class:list={["filter-btn", { "filter-btn-active": category === 'tipps' }]}>💡 Tips & Service</a>
           </div>
@@ -105,7 +104,7 @@ function fmtDate(d: Date) {
           <div class="bg-white border border-line rounded-sm p-6">
             <div class="text-[11px] uppercase tracking-[0.2em] text-ink/45 font-semibold mb-3">Categories</div>
             <ul class="space-y-0.5">
-              {(['aktion', 'sortiment', 'tipps'] as const).map(key => {
+              {(['sortiment', 'tipps'] as const).map(key => {
                 const mm = catMeta[key];
                 const isActive = key === category;
                 return (
